@@ -4,15 +4,6 @@
 **Project:** Individual Project  
 **Dataset:** NASA C-MAPSS turbofan engine degradation dataset – FD001
 
-## Overview
-
-This project develops a deep-learning pipeline to estimate the **Remaining Useful Life (RUL)** of an industrial machine from recent sensor measurements.
-
-The project uses the NASA C-MAPSS FD001 dataset, which contains simulated run-to-failure data for turbofan engines. A Transformer encoder learns patterns across a sequence of sensor readings and predicts how many operating cycles remain before failure.
-
-The business scenario considers how a similar approach could support predictive maintenance for **KSB SE & Co. KGaA**. KSB Guard already monitors pump data such as vibration and temperature. A future model trained on real pump histories and service records could help maintenance teams plan interventions before failures occur.
-
-> **Important:** FD001 contains simulated turbofan-engine data, not KSB pump data. The project demonstrates a transferable modelling pipeline; its numerical results should not be interpreted as validated pump predictions.
 
 ## Project objectives
 
@@ -114,10 +105,9 @@ A suggested layout is:
 project/
 ├── M507_RUL_Transformer_final.html
 ├── README.md
-└── data/
-    ├── train_FD001.csv
-    ├── test_FD001.csv
-    └── RUL_FD001.csv
+├── train_FD001.csv
+├── test_FD001.csv
+└── RUL_FD001.csv
 ```
 
 The main project notebook is available as an HTML export. If you also have the original `.ipynb` notebook, you can include it in the repository to make the code easier to rerun and edit.
@@ -148,23 +138,4 @@ pip install numpy pandas matplotlib tensorflow scikit-learn jupyter
 
 The final test evaluation is performed after selecting the model and preprocessing pipeline using the training/validation data.
 
-## Business relevance and limitations
-
-A similar system could help an industrial service provider plan maintenance, prepare spare parts and reduce unplanned downtime. Before any real deployment, the approach would need to be retrained and validated using actual pump histories, sensor readings and repair records.
-
-Key limitations:
-- FD001 is simulated turbofan data, not real pump data.
-- FD001 represents a single operating condition and a single fault mode.
-- The dataset contains only 100 training engines.
-- The model produces a point estimate rather than a prediction interval.
-- The Transformer does not clearly outperform the simpler baselines on this subset.
-
-**Recommendation:** Treat this as a proof of concept. Validate it on real industrial pump data, assess late-prediction risk, and use predictions as decision support for maintenance engineers rather than as an independent maintenance decision.
-
-## Author
-
-**Nirjar Dipakbhai Baladha**
-
-## GitHub
-
-[Predicting Remaining Useful Life of Industrial Machines with a Transformer](https://github.com/Nirjxr/Predicting-Remaining-Useful-Life-of-Industrial-Machines-with-a-Transformer)
+maining-Useful-Life-of-Industrial-Machines-with-a-Transformer)
